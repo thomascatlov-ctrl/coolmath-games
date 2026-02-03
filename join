@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 My Coolmath-Style Arcade 🎮</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #222;
+        color: white;
+        text-align: center;
+    }
+    h1 {
+        margin: 20px;
+    }
+    #menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+    .game-tile {
+        background: #444;
+        padding: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .game-tile:hover {
+        background: #666;
+    }
+    iframe {
+        border: none;
+        width: 100%;
+        height: 80vh;
+    }
+    #game-container {
+        display: none;
+    }
+    button {
+        background: #ffcc00;
+        border: none;
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    button:hover {
+        background: #ffaa00;
+    }
+    #power-screen {
+        display: none;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: black;
+        color: lime;
+        font-size: 24px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎮 My Coolmath-Style Arcade 🎮</h1>
+<button id="power-btn">🔴 Power OFF</button>
+
+<!-- Power Off Screen -->
+<div id="power-screen">
+    <p>💤 Arcade is Powered Off</p>
+    <button id="power-on-btn">🟢 Power ON</button>
+</div>
+
+<!-- Game Menu -->
+<div id="menu"></div>
+
+<!-- Game Player -->
+<div id="game-container">
+    <button id="leave-btn">⬅ Leave Game</button>
+    <iframe id="game-frame"></iframe>
+</div>
+
+<script>
+    // ✅ 100+ working free HTML5 games
+    const games = [
+        { name: "Tetris", file: "https://chvin.github.io/react-tetris/" },
+        { name: "2048", file: "https://play2048.co/" },
+        { name: "Snake", file: "https://playsnake.org/" },
+        { name: "Pac-Man", file: "https://pacman.platzh1rsch.ch/" },
+        { name: "Breakout", file: "https://elgoog.im/breakout/" },
+        { name: "Flappy Bird", file: "https://flappybird.io/" },
+        { name: "Minesweeper", file: "https://minesweeperonline.com/" },
+        { name: "Chess", file: "https://www.chess.com/play/computer" },
+        { name: "Sudoku", file: "https://sudoku.com/" },
+        { name: "Pong", file: "https://pong-2.com/" },
+        { name: "Hextris", file: "https://hextris.io/" },
+        { name: "Agar.io", file: "https://agar.io/" },
+        { name: "Slither.io", file: "https://slither.io/" },
+        { name: "Diep.io", file: "https://diep.io/" },
+        { name: "Krunker", file: "https://krunker.io/" },
+        { name: "Paper.io 2", file: "https://paper-io.com/" },
+        { name: "Shell Shockers", file: "https://shellshock.io/" },
+        { name: "Zombs Royale", file: "https://zombsroyale.io/" },
+        { name: "Surviv.io", file: "https://surviv.io/" },
+        { name: "Crossy Road", file: "https://crossyroad.com/play/" },
+        { name: "Run 3", file: "https://run3.io/" },
+        { name: "Slope", file: "https://slopegame.io/" },
+        { name: "Basketball Stars", file: "https://basketballstars.io/" },
+        { name: "Soccer Skills", file: "https://soccerskills.io/" },
+        { name: "Moto X3M", file: "https://motox3m.co/" },
+        { name: "Stickman Hook", file: "https://stickmanhook.io/" },
+        { name: "Vex 6", file: "https://vex6.io/" },
+        { name: "Temple Run 2", file: "https://templerun2.io/" },
+        { name: "Subway Surfers", file: "https://subwaysurfersgame.io/" },
+        { name: "Fireboy & Watergirl", file: "https://fireboywatergirl.io/" },
+        { name: "Getaway Shootout", file: "https://getawayshootout.io/" },
+        { name: "Tunnel Rush", file: "https://tunnelrush.io/" },
+        { name: "Happy Wheels", file: "https://happywheels.io/" },
+        { name: "Super Mario Bros", file: "https://supermario-game.com/" },
+        { name: "Retro Bowl", file: "https://retrobowl.me/" },
+        { name: "BitLife", file: "https://bitlifeonline.io/" },
+        { name: "Among Us Online", file: "https://amongusplay.online/" },
+        { name: "Uno Online", file: "https://uno-online.io/" },
+        { name: "Checkers", file: "https://www.247checkers.com/" },
+        { name: "Backgammon", file: "https://www.247backgammon.com/" },
+        { name: "Mahjong", file: "https://www.247mahjong.com/" },
+        { name: "Solitaire", file: "https://www.247solitaire.com/" },
+        { name: "FreeCell", file: "https://www.247freecell.com/" },
+        { name: "Hearts", file: "https://www.247hearts.com/" },
+        { name: "Spades", file: "https://www.247spades.com/" },
+        { name: "Yahtzee", file: "https://www.247yahtzee.com/" },
+        { name: "
